@@ -1,0 +1,101 @@
+<project xmlns="https://maven.apache.org/POM/4.0.0" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>MavenIntegrationwithJenkins</groupId>
+  <artifactId>MavenIntegrationwithJenkins</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>Maven Integration</name>
+  <description>Maven Integration</description>
+  
+  <dependencies>
+    <!-- Selenium -->
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.39.0</version>
+    </dependency>
+ 
+    <!-- TestNG (test scope) -->
+    <dependency>
+        <groupId>org.testng</groupId>
+        <artifactId>testng</artifactId>
+        <version>7.10.2</version>
+        <scope>test</scope>
+    </dependency>
+ 
+    <!-- Allure TestNG (test scope) -->
+    <dependency>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-testng</artifactId>
+        <version>2.32.0</version>
+        <scope>test</scope>
+    </dependency>
+ 
+    <!-- AspectJ weaver for Allure annotations (test scope) -->
+    <dependency>
+        <groupId>org.aspectj</groupId>
+        <artifactId>aspectjweaver</artifactId>
+        <version>1.9.22.1</version>
+        <scope>test</scope>
+    </dependency>
+ 
+    <!-- Log4j 2 -->
+    <dependency>
+        <groupId>org.apache.logging.log4j</groupId>
+        <artifactId>log4j-api</artifactId>
+        <version>2.20.0</version>
+    </dependency>
+    <dependency>
+        <groupId>org.apache.logging.log4j</groupId>
+        <artifactId>log4j-core</artifactId>
+        <version>2.20.0</version>
+    </dependency>
+ 
+    <!-- SLF4J binding to Log4j; ensure no other binding is present -->
+    <dependency>
+        <groupId>org.apache.logging.log4j</groupId>
+        <artifactId>log4j-slf4j-impl</artifactId>
+        <version>2.20.0</version>
+    </dependency>
+</dependencies>
+ 
+ 
+<build>
+    <plugins>
+        <!-- Surefire plugin should be in build/plugins -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.5.4</version>
+            <configuration>
+                <!-- Optional: configure test includes -->
+                <includes>
+                    <include>**/*Test.java</include>
+                    <include>**/*Tests.java</include>
+                </includes>
+ 
+                <!-- Pass Allure results dir to tests -->
+                <systemProperties>
+                    <property>
+                        <name>allure.results.directory</name>
+                        <value>target/allure-results</value>
+                    </property>
+                </systemProperties>
+            </configuration>
+        </plugin>
+ 
+        <!-- Allure Maven plugin for report generation -->
+        <plugin>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-maven</artifactId>
+            <version>2.12.0</version>
+        </plugin>
+    </plugins>
+</build>
+ 
+  
+  
+  
+  
+  
+  
+</project>
